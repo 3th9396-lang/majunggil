@@ -1,0 +1,80 @@
+/* 마중길 소개 웹 시안 3종 공통 (2026-11-30, ③ 웹). 노랑 하나 + 검정 글자 + 흰 바탕. 그라데이션·가로줄·가운데 띠 없음 */
+@font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(Pretendard-Regular.woff) format("woff")}
+@font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(Pretendard-Medium.woff) format("woff")}
+@font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(Pretendard-Bold.woff) format("woff")}
+@font-face{font-family:Pretendard;font-weight:800;font-display:swap;src:url(Pretendard-ExtraBold.woff) format("woff")}
+:root{--y:#FFD43B;--y-press:#F5C518;--ink:#191816;--sub:#57534D;--soft:#F6F5F2;--white:#fff;--wrap:1200px;--gut:48px;
+ --app-bg:#FFF6EE;--app-line:#F0DCCB;--app-peach:#FFE5D3;--app-ink:#3B2A22;--app-sub:#725F53;--app-blue:#1E5AA8}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+::selection{background:var(--y);color:var(--ink)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:8px;clip-path:inset(50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:9}
+.skip:focus{clip-path:none}
+.wrap{width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto}
+.top{height:76px}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.logo img{width:36px;height:36px;border-radius:9px}
+.top nav{display:flex;gap:28px;font-weight:500;font-size:16px}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline transparent 2px;text-underline-offset:8px;transition:text-decoration-color .2s}
+.top nav a:hover{text-decoration-color:currentColor}
+h1{font-weight:800;letter-spacing:-.035em;line-height:1.22;font-size:clamp(36px,4.6vw,60px);text-wrap:balance}
+h2{font-weight:800;letter-spacing:-.03em;line-height:1.28;font-size:clamp(28px,3.2vw,42px);text-wrap:balance}
+.lead{font-size:clamp(17px,1.45vw,20px);color:var(--sub);line-height:1.6;margin-top:18px;max-width:30em;text-wrap:pretty}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:14px;font:700 17px/1.2 Pretendard,"Malgun Gothic",sans-serif;text-decoration:none;text-align:center;border:2px solid transparent}
+.btn-y{background:var(--y)}
+
+.btn-w{background:#fff;border-color:#DAD6CF}
+.btn small{font:500 15px/1 Pretendard,"Malgun Gothic",sans-serif}
+.btn[aria-disabled]{cursor:default}
+.push{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:13px 16px 13px 13px;box-shadow:0 6px 22px rgba(25,24,22,.13);text-align:left}
+.push img{width:40px;height:40px;border-radius:10px}
+.push b{display:block;font-weight:700;font-size:17px;line-height:1.35}
+.push span{display:block;font-size:14px;color:var(--sub);line-height:1.4}
+.foot{font-size:14px;line-height:1.75;color:var(--sub);padding:44px 0 max(40px,env(safe-area-inset-bottom))}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.foot nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.foot nav a:hover{text-decoration:underline}
+.foot a[href^="tel:"]{white-space:nowrap}
+.foot .biz+.biz{margin-top:6px}
+/* 폰: 실제 앱 화면 구성을 그대로 다시 그림 (지도 화면은 실제 동네가 보여 쓰지 않음) */
+.phone{width:min(100%,312px);aspect-ratio:312/640;border:9px solid var(--ink);border-radius:46px;background:var(--app-bg);overflow:hidden;color:var(--app-ink);display:flex;flex-direction:column;font-size:15px;line-height:1.4;text-align:left;flex:none}
+.phone .st{display:flex;justify-content:space-between;padding:13px 24px 0;font-weight:700;font-size:13px}
+.phone .scr{flex:1;padding:14px 16px 0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.phone .ti{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:20px}
+.phone .ti small,.phone .mut{font-weight:400;font-size:13px;color:var(--app-sub)}
+.phone .card{background:#fff;border:1.5px solid var(--app-line);border-radius:18px;padding:4px 14px}
+.phone .row{display:grid;grid-template-columns:44px 1fr auto;gap:6px;align-items:center;padding:12px 0}
+.phone .row b,.phone .mn b{display:block;font-weight:700}
+.chip{display:inline-block;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;background:var(--app-peach);color:var(--app-ink);white-space:nowrap}
+.chip.on{background:var(--app-ink);color:#fff}
+.phone .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;padding:9px 8px 16px;font-size:13px;text-align:center;color:var(--app-sub)}
+.phone .tabs div{display:grid;justify-items:center;gap:3px}
+.phone .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phone .tabs .on{color:var(--app-ink);font-weight:700}
+.phone .tl li{display:grid;grid-template-columns:44px 16px 1fr;gap:8px;padding-bottom:17px}
+.phone .tl i{width:11px;height:11px;border-radius:50%;background:var(--app-ink);margin:5px 0 0 2px}
+.phone .tl .now i{background:var(--app-blue)}
+.phone .tl .now b{color:var(--app-blue)}
+.phone .tl time{font-size:14px;color:var(--app-sub)}
+.phone .face{width:132px;height:132px;border-radius:50%;border:3px solid var(--app-ink);background:#fff;margin:22px auto 0;overflow:hidden;flex:none}
+.phone .share{align-self:center;border:2px solid var(--app-ink);border-radius:99px;background:#fff;padding:6px 16px;font-weight:700;white-space:nowrap}
+.phone .mn{display:grid;grid-template-columns:1fr 10px;gap:8px;align-items:center;padding:10px 0}
+.phone .mn svg{width:10px;fill:none;stroke:currentColor;stroke-width:2}
+.phone .now-card{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;padding:12px 14px;margin-top:auto;margin-bottom:14px}
+.phone .now-card b{display:block;color:var(--app-blue)}
+.phone .pills{display:flex;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.phone .pills span{border:1.5px solid var(--app-line);background:#fff;border-radius:99px;padding:6px 10px}
+.phone .ctr{text-align:center}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:no-preference){.in{animation:up .6s cubic-bezier(.16,1,.3,1) both}.in2{animation-delay:.12s}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:820px){:root{--gut:24px}.top{height:64px}.top nav{display:none}.btn{min-height:54px}}
+
+.foot footer{margin-bottom:6px}

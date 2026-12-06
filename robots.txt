@@ -1,0 +1,4 @@
+# 마중길 소개·정책 웹 (가져오기 W14, 12-05 잠정). 연결 링크(link.html)는 검색에 넣지 않음
+User-agent: *
+Disallow: /link.html
+Sitemap: https://majunggil.co.kr/sitemap.xml

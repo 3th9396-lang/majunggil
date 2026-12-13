@@ -10,6 +10,8 @@
 <style>
   /* 이 페이지에만 쓰는 버튼·숫자 (공용 style.css는 건드리지 않는다) */
   .button{display:block;text-align:center;padding:16px;border-radius:14px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+  /* .button의 display:block이 hidden을 이겨서, 아직 열지 않은 App Store 버튼이 보이던 것을 숨긴다 (12-13) */
+  .button[hidden]{display:none}
   .code{font-size:32px;font-weight:800;letter-spacing:4px;text-align:center;margin:8px 0 0}
 </style>
 </head>

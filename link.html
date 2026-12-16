@@ -26,6 +26,8 @@
     App Store 버튼은 APP_STORE_ID가 생기면 보이고, 그 전엔 '아이폰 앱은 곧 나와요' 한 줄
   - PLAY_LIVE(12-05 G5 B, 애플이 먼저 공개될 때): false면 안드로이드도 저절로 넘기지 않고 [앱 열기]만(Play로 보내지 않음), '안드로이드 앱은 곧 나와요' 한 줄.
     APP_STORE_ID·PLAY_LIVE는 공개 날 scripts/launch-web.mjs 로만 바꾼다(소개 웹 버튼과 같이)
+  - 그 폰의 스토어 앱이 아직 없을 때(아이폰 APP_STORE_ID 없음·안드로이드 PLAY_LIVE=false, 12-15 마케팅 C fb2976ef): '설치하고' 줄 대신
+    '이미 ‘마중길 연결’(안드로이드 ‘마중길 아이’) 앱이 있으면 열어서 아래 숫자를 넣어 주세요.' — TestFlight·내부 테스트·심사로 이미 깐 사람이 숫자 넣는 길. 스토어 앱이 있으면 지금 글 그대로
   - 그 밖(PC)·앱이 안 열릴 때: 숫자를 보여 주고 손으로 넣게 한다
   - 원본은 05-family-app 저장소 web/policies/link.html. 고치면 공개 저장소(3th9396-lang/majunggil)에 복사해 올린다
 -->
@@ -40,13 +42,15 @@
   <div id="android" hidden>
     <p><a id="open" class="button" href="#">마중길 아이 앱 열기</a></p>
     <p class="meta" id="androidSoon" hidden>안드로이드 앱은 곧 나와요. 나오면 보호자에게 연결 링크를 다시 받아 주세요.</p>
+    <p id="androidHave" hidden>이미 ‘마중길 아이’ 앱이 있으면 열어서 아래 숫자를 넣어 주세요.</p>
     <p id="androidHint">앱이 없으면 설치 화면으로 가요. 설치한 뒤 앱을 열면 숫자가 들어가 있어요. 숫자가 없으면 이 링크를 한 번 더 눌러 주세요.</p>
   </div>
   <div id="ios" hidden>
     <p><a id="iosOpen" class="button" href="#">마중길 연결 앱 열기</a></p>
     <p><a id="appStore" class="button" href="#" hidden>App Store에서 받기</a></p>
     <p class="meta" id="iosSoon" hidden>아이폰 앱은 곧 나와요.</p>
-    <p>앱이 열리지 않으면 ‘마중길 연결’ 앱을 설치하고 열어서 아래 숫자를 넣어 주세요.</p>
+    <p id="iosHave" hidden>이미 ‘마중길 연결’ 앱이 있으면 열어서 아래 숫자를 넣어 주세요.</p>
+    <p id="iosHint">앱이 열리지 않으면 ‘마중길 연결’ 앱을 설치하고 열어서 아래 숫자를 넣어 주세요.</p>
   </div>
   <div class="box">
     <p>링크가 안 열리면 마중길 앱에 이 숫자를 넣어요</p>
@@ -80,7 +84,7 @@
   // 아이폰·아이패드 (아이패드 사파리는 맥처럼 보이지만 터치가 있다)
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   // App Store 앱 번호. 출시 전이라 null (null이면 App Store 버튼을 숨기고 '곧 나와요')
-  var APP_STORE_ID = null;
+  var APP_STORE_ID = '6840238483';
   // Google Play에 아이 앱이 공개됐는지. false면 Play로 보내지 않고 '안드로이드 앱은 곧 나와요'
   var PLAY_LIVE = false;
   var scheme = 'majunggilkid://link?c=' + code;
@@ -89,6 +93,7 @@
     document.getElementById('open').href = scheme; // 앱이 있으면 열리고, 없으면 그대로 (누를 때만)
     document.getElementById('androidHint').hidden = true;
     document.getElementById('androidSoon').hidden = false;
+    document.getElementById('androidHave').hidden = false; // 이미 깐 사람(내부 테스트·심사)에게 숫자 넣는 길
   } else if (android) {
     var store = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + encodeURIComponent('c=' + code);
     var href = 'intent://link?c=' + code + '#Intent;scheme=majunggilkid;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
@@ -105,6 +110,9 @@
       a.hidden = false;
     } else {
       document.getElementById('iosSoon').hidden = false;
+      // 받을 수 없는 앱을 '설치하고'라고 하지 않음. 이미 깐 사람(TestFlight·심사)에게 숫자 넣는 길만
+      document.getElementById('iosHint').hidden = true;
+      document.getElementById('iosHave').hidden = false;
     }
   }
 })();

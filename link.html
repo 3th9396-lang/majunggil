@@ -13,6 +13,14 @@
   /* .button의 display:block이 hidden을 이겨서, 아직 열지 않은 App Store 버튼이 보이던 것을 숨긴다 (12-13) */
   .button[hidden]{display:none}
   .code{font-size:32px;font-weight:800;letter-spacing:4px;text-align:center;margin:8px 0 0}
+  /* 12-18 대표 KA-WEB 고침: 아이 폰에 받을 앱을 맨 위에 크게, 받기 버튼이 먼저, 앱 열기는 테두리 버튼 */
+  .button.sub{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:14px}
+  .get{display:flex;gap:14px;align-items:center}
+  .get img{width:64px;height:64px;border-radius:16px;flex:none}
+  .get .title{font-size:19px;font-weight:800;line-height:1.4;margin:0}
+  .get .meta{margin:2px 0 0}
+  /* 어두운 화면에서는 버튼 바탕(--accent)이 밝은 주황이라 흰 글자가 안 읽혀서 어두운 글자로 (12-18, 대비 약 2:1 → 9:1) */
+  @media (prefers-color-scheme:dark){.button:not(.sub){color:#1A1410}}
 </style>
 </head>
 <body>
@@ -29,6 +37,8 @@
   - 그 폰의 스토어 앱이 아직 없을 때(아이폰 APP_STORE_ID 없음·안드로이드 PLAY_LIVE=false, 12-15 마케팅 C fb2976ef): '설치하고' 줄 대신
     '이미 ‘마중길 연결’(안드로이드 ‘마중길 아이’) 앱이 있으면 열어서 아래 숫자를 넣어 주세요.' — TestFlight·내부 테스트·심사로 이미 깐 사람이 숫자 넣는 길. 스토어 앱이 있으면 지금 글 그대로
   - 그 밖(PC)·앱이 안 열릴 때: 숫자를 보여 주고 손으로 넣게 한다
+  - 12-18 대표 KA-WEB 고침(r1218k): 맨 위에 아이 앱 아이콘과 '아이 폰에 ‘…’ 앱을 받아요'·'보호자가 쓰는 ‘마중길’ 앱과 다른 앱이에요',
+    받기 버튼(App Store·Google Play)이 먼저, [앱 열기]는 아래 테두리 버튼, PC는 두 스토어 링크, 숫자 상자 글은 '아이 앱을 연 뒤 …'
   - 원본은 05-family-app 저장소 web/policies/link.html. 고치면 공개 저장소(3th9396-lang/majunggil)에 복사해 올린다
 -->
 <main>
@@ -39,21 +49,34 @@
 </header>
 
 <div id="ok" hidden>
+  <div class="box get">
+    <img src="intro/icon-child.webp" alt="">
+    <div>
+      <p class="title" id="getTitle">아이 폰에 아이 앱을 받아요</p>
+      <p class="meta" id="getSub">아이폰은 ‘마중길 연결’, 안드로이드는 ‘마중길 아이’예요. 보호자가 쓰는 ‘마중길’ 앱과 다른 앱이에요.</p>
+    </div>
+  </div>
   <div id="android" hidden>
-    <p><a id="open" class="button" href="#">마중길 아이 앱 열기</a></p>
+    <p><a id="play" class="button" href="#" hidden>Google Play에서 받기</a></p>
+    <p><a id="open" class="button sub" href="#">마중길 아이 앱 열기</a></p>
     <p class="meta" id="androidSoon" hidden>안드로이드 앱은 곧 나와요. 나오면 보호자에게 연결 링크를 다시 받아 주세요.</p>
     <p id="androidHave" hidden>이미 ‘마중길 아이’ 앱이 있으면 열어서 아래 숫자를 넣어 주세요.</p>
-    <p id="androidHint">앱이 없으면 설치 화면으로 가요. 설치한 뒤 앱을 열면 숫자가 들어가 있어요. 숫자가 없으면 이 링크를 한 번 더 눌러 주세요.</p>
+    <p id="androidHint">받은 뒤 앱을 열면 숫자가 들어가 있어요. 숫자가 없으면 이 링크를 한 번 더 눌러 주세요. 이미 앱이 있으면 [마중길 아이 앱 열기]를 눌러요.</p>
   </div>
   <div id="ios" hidden>
-    <p><a id="iosOpen" class="button" href="#">마중길 연결 앱 열기</a></p>
     <p><a id="appStore" class="button" href="#" hidden>App Store에서 받기</a></p>
+    <p><a id="iosOpen" class="button sub" href="#">마중길 연결 앱 열기</a></p>
     <p class="meta" id="iosSoon" hidden>아이폰 앱은 곧 나와요.</p>
     <p id="iosHave" hidden>이미 ‘마중길 연결’ 앱이 있으면 열어서 아래 숫자를 넣어 주세요.</p>
-    <p id="iosHint">앱이 열리지 않으면 ‘마중길 연결’ 앱을 설치하고 열어서 아래 숫자를 넣어 주세요.</p>
+    <p id="iosHint">받은 뒤 ‘마중길 연결’ 앱을 열어 아래 숫자를 넣어 주세요. 이미 앱이 있으면 [마중길 연결 앱 열기]를 눌러요.</p>
+  </div>
+  <div id="pc" hidden>
+    <p>아이 폰에서 이 링크를 열어 주세요. 아이 폰에서 바로 받을 수도 있어요.</p>
+    <p><a id="pcAppStore" href="#" hidden>App Store에서 ‘마중길 연결’ 받기</a></p>
+    <p><a id="pcPlay" href="#" hidden>Google Play에서 ‘마중길 아이’ 받기</a></p>
   </div>
   <div class="box">
-    <p>링크가 안 열리면 마중길 앱에 이 숫자를 넣어요</p>
+    <p>아이 앱을 연 뒤 연결하기 화면에 이 숫자를 넣어요</p>
     <p class="code" id="code"></p>
   </div>
 </div>
@@ -88,6 +111,17 @@
   // Google Play에 아이 앱이 공개됐는지. false면 Play로 보내지 않고 '안드로이드 앱은 곧 나와요'
   var PLAY_LIVE = true;
   var scheme = 'majunggilkid://link?c=' + code;
+  var playPage = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var getTitle = document.getElementById('getTitle');
+  var getSub = document.getElementById('getSub');
+  var other = '보호자가 쓰는 ‘마중길’ 앱과 다른 앱이에요.';
+  if (android) {
+    getTitle.textContent = PLAY_LIVE ? '아이 폰에 ‘마중길 아이’ 앱을 받아요' : '아이 폰에는 ‘마중길 아이’ 앱이 필요해요';
+    getSub.textContent = other;
+  } else if (ios) {
+    getTitle.textContent = APP_STORE_ID ? '아이 폰에 ‘마중길 연결’ 앱을 받아요' : '아이 폰에는 ‘마중길 연결’ 앱이 필요해요';
+    getSub.textContent = other;
+  }
   if (android && !PLAY_LIVE) {
     document.getElementById('android').hidden = false;
     document.getElementById('open').href = scheme; // 앱이 있으면 열리고, 없으면 그대로 (누를 때만)
@@ -99,6 +133,9 @@
     var href = 'intent://link?c=' + code + '#Intent;scheme=majunggilkid;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
     document.getElementById('android').hidden = false;
     document.getElementById('open').href = href;
+    var play = document.getElementById('play');
+    play.href = store;
+    play.hidden = false;
     // 안드로이드는 열리자마자 한 번 앱으로 (막히는 브라우저는 버튼으로)
     setTimeout(function () { location.href = href; }, 300);
   } else if (ios) {
@@ -113,6 +150,19 @@
       // 받을 수 없는 앱을 '설치하고'라고 하지 않음. 이미 깐 사람(TestFlight·심사)에게 숫자 넣는 길만
       document.getElementById('iosHint').hidden = true;
       document.getElementById('iosHave').hidden = false;
+    }
+  } else {
+    // PC 등: 아이 폰에서 받을 두 스토어 링크 (연결 숫자는 담지 않음)
+    document.getElementById('pc').hidden = false;
+    if (APP_STORE_ID) {
+      var pa = document.getElementById('pcAppStore');
+      pa.href = 'https://apps.apple.com/kr/app/id' + APP_STORE_ID;
+      pa.hidden = false;
+    }
+    if (PLAY_LIVE) {
+      var pp = document.getElementById('pcPlay');
+      pp.href = playPage;
+      pp.hidden = false;
     }
   }
 })();

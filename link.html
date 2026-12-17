@@ -86,7 +86,7 @@
   // App Store 앱 번호. 출시 전이라 null (null이면 App Store 버튼을 숨기고 '곧 나와요')
   var APP_STORE_ID = '6840238483';
   // Google Play에 아이 앱이 공개됐는지. false면 Play로 보내지 않고 '안드로이드 앱은 곧 나와요'
-  var PLAY_LIVE = false;
+  var PLAY_LIVE = true;
   var scheme = 'majunggilkid://link?c=' + code;
   if (android && !PLAY_LIVE) {
     document.getElementById('android').hidden = false;
